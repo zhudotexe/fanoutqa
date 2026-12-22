@@ -33,6 +33,6 @@ def answer_in_text(reference: AnswerType, candidate: str) -> AccuracyResult:
         norm_ans = normalize(reference)
         norm_cand = normalize(candidate)
         # ensure the answer is surrounded by word boundaries
-        if not re.search(rf"\b{re.escape(norm_ans)}\b", norm_cand):
+        if not re.search(rf"(?<!\w){re.escape(norm_ans)}(?!\w)", norm_cand):
             return AccuracyResult(found=False, score=0, missing=[norm_ans])
     return AccuracyResult(found=True, score=1, missing=[])
